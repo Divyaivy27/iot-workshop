@@ -1,1 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 LED Control</title>
+</head>
+<body>
+
+<h2>ESP32 LED Control</h2>
+
+<button id="onBtn">Turn ON</button>
+<button id="offBtn">Turn OFF</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD1P16Oe3VLrJeTsUaxogkFrHzcbVDys7Q",
+  authDomain: "iot-workshop-17715.firebaseapp.com",
+  databaseURL: "https://iot-workshop-17715-default-rtdb.firebaseio.com",
+  projectId: "iot-workshop-17715",
+  storageBucket: "iot-workshop-17715.firebasestorage.app",
+  messagingSenderId: "389260972372",
+  appId: "1:389260972372:web:c571a64154db700433f8c1",
+  measurementId: "G-JHL30XZ5JP"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+const ledRef = ref(database, "LED");
+
+document.getElementById("onBtn").onclick = () => {
+  set(ledRef, "ON");
+};
+
+document.getElementById("offBtn").onclick = () => {
+  set(ledRef, "OFF");
+};
+
+</script>
+
+</body>
+</html>
 
